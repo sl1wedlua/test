@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>sl1wed.lua</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body { background:#050505; }
+.card:hover { transform: translateY(-5px); }
+</style>
+</head>
+<body class="text-white">
+
+<!-- NAVBAR -->
+<div class="flex justify-between items-center p-6">
+  <div class="text-xl font-bold">sl1wed</div>
+  <div class="flex gap-6 text-gray-400">
+    <a href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#support">Support</a>
+  </div>
+  <button class="bg-red-500 px-4 py-2 rounded-xl">Client Area</button>
+</div>
+
+<!-- HERO -->
+<section id="home" class="text-center py-32">
+  <h1 class="text-6xl font-bold">
+    <span class="text-red-500">sl1wed.lua</span>
+  </h1>
+  <p class="text-gray-400 mt-4">boost your hvh experience</p>
+  <button onclick="scrollToProducts()" class="mt-6 bg-red-500 px-6 py-3 rounded-xl">Products</button>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="px-10 py-20">
+  <h2 class="text-3xl text-center mb-10">Product</h2>
+
+  <div class="grid md:grid-cols-1 gap-6 max-w-md mx-auto">
+
+    <div class="card bg-zinc-900 p-5 rounded-2xl transition">
+      <h3 class="text-xl mb-2">sl1wed.lua</h3>
+      <p class="text-gray-400 text-sm mb-4">Private script • lifetime</p>
+      <div class="flex justify-between items-center">
+        <button onclick="openCheckout('sl1wed.lua','$9.99')" class="border px-4 py-2 rounded-xl">Buy</button>
+        <span class="text-red-500">$9.99</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="px-10 py-20">
+  <h2 class="text-3xl text-center mb-10">Why Choose Us?</h2>
+
+  <div class="grid md:grid-cols-3 gap-6">
+    <div class="bg-zinc-900 p-6 rounded-2xl">
+      <h3 class="text-xl mb-2">Instant Delivery</h3>
+      <p class="text-gray-400">Automatic system, instant access.</p>
+    </div>
+
+    <div class="bg-zinc-900 p-6 rounded-2xl">
+      <h3 class="text-xl mb-2">Secure Payments</h3>
+      <p class="text-gray-400">Encrypted checkout.</p>
+    </div>
+
+    <div class="bg-zinc-900 p-6 rounded-2xl">
+      <h3 class="text-xl mb-2">24/7 Support</h3>
+      <p class="text-gray-400">We help anytime.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKOUT MODAL -->
+<div id="checkout" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center">
+  <div class="bg-zinc-900 p-6 rounded-2xl w-96">
+    <h2 class="text-xl mb-4">Checkout</h2>
+    <p id="productName"></p>
+    <p id="price" class="text-red-500 mb-4"></p>
+
+    <input placeholder="Email" class="w-full p-2 bg-black border mb-4">
+
+    <button onclick="fakePay()" class="w-full bg-red-500 py-2 rounded-xl">Continue</button>
+    <button onclick="closeCheckout()" class="w-full mt-2 border py-2 rounded-xl">Cancel</button>
+  </div>
+</div>
+
+<script>
+function scrollToProducts(){
+  document.getElementById('products').scrollIntoView({behavior:'smooth'});
+}
+
+function openCheckout(name, price){
+  document.getElementById('checkout').classList.remove('hidden');
+  document.getElementById('productName').innerText = name;
+  document.getElementById('price').innerText = price;
+}
+
+function closeCheckout(){
+  document.getElementById('checkout').classList.add('hidden');
+}
+
+function fakePay(){
+  alert('Demo payment (no real payment yet)');
+}
+</script>
+
+</body>
+</html>
